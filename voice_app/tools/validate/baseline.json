@@ -1,0 +1,14 @@
+{
+  "f0_median_err": 0.1941248575846377,
+  "f0_worst_err": 0.5536079406738281,
+  "f0_octave_errors": 0,
+  "praat_f0_median_err": 0.11475729928295264,
+  "praat_f0_worst_err": 0.51365261613463,
+  "praat_f0_octave_errors": 0,
+  "F1_median_err": 2.759823411786591,
+  "praat_F1_median_err": 2.778504638310253,
+  "F2_median_err": 0.7587883128762324,
+  "praat_F2_median_err": 10.835279095060807,
+  "F3_median_err": 0.32919152962355147,
+  "praat_F3_median_err": 39.53740728487031
+}

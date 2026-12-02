@@ -41,6 +41,12 @@ When you deviate from a parameter, write the reason in a comment, citing the pap
    - no regression of more than 0.5 percentage points against `voice_app/tools/validate/baseline.json`
 4. Paste the summary table into the commit message. Only update `baseline.json` when the change is a deliberate improvement.
 
+## Measured accuracy (validation run, 124 synthetic voices)
+- F0: median error 0.19%, worst case 0.55%, 0 octave errors (Praat: 0.12% / 0.51% / 0).
+- F2 0.8%, F3 0.3% median error at every pitch. (Praat's raw Formant object gives 10.8% / 39.5% here, because it keeps wide "tilt" poles; we drop poles with bandwidth > 700 Hz.)
+- **F1 gets worse with pitch, as in Praat:** about 1% at 90–120 Hz, 2.6% at 160 Hz, 4–5% at 200–250 Hz, and 8% (worst 14%) at 300 Hz.
+- **Consequence for the app:** at higher pitches, the resonance score and feedback must weight F2/F3 more than F1. Never show F1 to one-Hz precision; round it, and show it as a trend.
+
 ## Pitfalls
 - Octave errors at high pitch (above 300 Hz) and in creaky voice: check the HMM transition width before touching the thresholds.
 - Formants for high-F0 voices: harmonics are far apart, so LPC can lock onto a harmonic. Test synthetic vowels at F0 = 250–350 Hz every time.
