@@ -45,5 +45,12 @@ voice_app/lib/
 - Microphone use is only on screens where the user started recording, with a visible recording indicator.
 - "Delete all data" must remove the DB **and** the recordings folder.
 
+## Flutter 3.50+ specifics (learned the hard way)
+- Material lives in the `material_ui` package: `import 'package:material_ui/material_ui.dart';` (not `package:flutter/material.dart`).
+- **Localization delegates:** don't use the generated `AppLocalizations.localizationsDelegates`. It still points at the old `flutter_localizations` Material delegate, which material_ui widgets don't recognise, and that crashes with "No MaterialLocalizations found". List the delegates explicitly: `AppLocalizations.delegate`, material_ui `GlobalMaterialLocalizations.delegate`, cupertino_ui `GlobalCupertinoLocalizations.delegate`, flutter_localizations `GlobalWidgetsLocalizations.delegate`. See `lib/main.dart`.
+- **Riverpod 3:** never use `ref` in teardown that may run during disposal. Keep session resources in fields, and check `ref.mounted` after every `await`.
+- **Stopping audio:** stop the recorder **before** cancelling its stream subscription, and never `await` a broadcast `StreamController.close()`. Either can wait forever, which leaves the microphone on.
+- Host tests that need the native library load `build/dsp/libvoicedsp.so` (build it with CMake first).
+
 ## Quality gate before committing
 `dart format .`, `flutter analyze` with zero issues, and `flutter test` all green. New logic gets unit tests; new screens get a widget test.
